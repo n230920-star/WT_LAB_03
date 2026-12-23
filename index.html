@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Canteen Ordering System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<nav>
+  <a href="#home">Home</a><a href="#variables">Variables &amp; Scope</a><a href="#functions">Functions</a>
+  <a href="#events">Events</a><a href="#triggers">Event Triggers</a><a href="#popups">Popup Boxes</a>
+  <a href="#menu">Food Menu &amp; Cart</a>
+</nav>
+
+<header id="home">
+  <h1>Campus Canteen</h1>
+  <p>An interactive lab on JavaScript variables, scope, functions, events, event triggers and popup boxes, ending in a working canteen ordering system.</p>
+  <p id="status" role="status"></p>
+  <a class="cta" href="#menu">Order food</a>
+</header>
+
+<main>
+<section id="variables">
+  <h2>JavaScript variables and scope</h2>
+  <p>Variables are named containers for data. <b>var</b> is function or global scoped and can be redeclared. <b>let</b> is block scoped and can be reassigned. <b>const</b> is block scoped and cannot be reassigned. Scope decides where a variable is accessible: global, function, block or lexical (inner functions see outer variables).</p>
+  <pre class="code">var canteen = "Campus Canteen";
+let cartItems = 5;
+const gstRate = 5;</pre>
+  <button id="scopeBtn">Explore Variable Scope</button>
+  <pre class="out" id="scopeOut" aria-live="polite"></pre>
+</section>
+
+<section id="functions">
+  <h2>JavaScript functions</h2>
+  <p>A function is a reusable block of code that runs when called. It may be a declaration, expression, arrow, anonymous function or IIFE, with or without parameters and return values.</p>
+  <pre class="code">function total(price, qty) { return price * qty; }
+const gst = function (amt) { return amt * 0.05; };
+const discount = (amt) => amt * 0.10;
+(function () { console.log("Initialized"); })();</pre>
+  <button id="declBtn">Function Declaration</button>
+  <button id="exprBtn">Function Expression</button>
+  <button id="arrowBtn">Arrow Function</button>
+  <button id="anonBtn">Anonymous Function</button>
+  <button id="iifeBtn">IIFE</button>
+  <pre class="out" id="funcOut" aria-live="polite"></pre>
+</section>
+
+<section id="events">
+  <h2>JavaScript events</h2>
+  <p>Events are actions the browser detects: mouse, keyboard, form, and window or document events. JavaScript responds to them with handler functions.</p>
+  <pre class="code">button.addEventListener("click", function () { console.log("Clicked"); });</pre>
+  <button id="mouseBtn">Test Mouse Events</button>
+  <button id="keyBtn">Test Keyboard Events</button>
+  <button id="formBtn">Test Form Events</button>
+  <div id="pad" tabindex="0">Mouse test pad: move, press, click or double-click here</div>
+  <input id="keyInput" placeholder="Press any key here" aria-label="Keyboard test">
+  <pre class="out" id="eventOut" aria-live="polite"></pre>
+</section>
+
+<section id="triggers">
+  <h2>Event triggers and event handling</h2>
+  <p>Handlers can be attached inline, through a DOM property, or with addEventListener(), and removed with removeEventListener(). Events can be triggered from code with click(), dispatchEvent() and CustomEvent.</p>
+  <pre class="code">btn.onclick = handler;
+btn.addEventListener("click", handler);
+btn.removeEventListener("click", handler);
+document.dispatchEvent(new CustomEvent("orderPlaced", { detail: { orderId: 101 } }));</pre>
+  <button onclick="showInline()">Inline Handler</button>
+  <button id="propBtn">DOM Property Handler</button>
+  <button id="triggerBtn">Trigger Event</button>
+  <button id="autoBtn">Auto Add to Cart</button>
+  <button id="welcomeBtn">Welcome (removable)</button>
+  <button id="removeBtn">Remove Event Listener</button>
+  <button id="customBtn">Generate Custom Event</button>
+  <pre class="out" id="triggerOut" aria-live="polite"></pre>
+</section>
+
+<section id="popups">
+  <h2>JavaScript popup boxes</h2>
+  <p>alert() shows a message, confirm() returns true or false, and prompt() returns the typed text, or null if cancelled.</p>
+  <pre class="code">alert("Order placed!");
+let ok = confirm("Place the order?");
+let name = prompt("Enter your name:");</pre>
+  <button id="alertBtn">Alert Box</button>
+  <button id="confirmBtn">Confirm Order</button>
+  <button id="promptBtn">Enter Customer Name</button>
+  <p id="customerDisplay">No customer name entered yet.</p>
+  <pre class="out" id="popupOut" aria-live="polite"></pre>
+</section>
+
+<section id="menu">
+  <h2>Food menu and shopping cart</h2>
+  <p>Double-click a food card to see its details.</p>
+  <input id="search" type="search" placeholder="Search food" aria-label="Search food">
+  <select id="category" aria-label="Food category">
+    <option value="all">All categories</option><option value="meals">Meals</option>
+    <option value="snacks">Snacks</option><option value="drinks">Drinks</option>
+  </select>
+  <p id="details" aria-live="polite"></p>
+  <div id="foodList"></div>
+
+  <h3>Your cart (<span id="cartCount">0</span> items)</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody id="cart"></tbody>
+    </table>
+  </div>
+  <div id="bill"></div>
+
+  <h3>Place your order</h3>
+  <form id="orderForm">
+    <input id="custName" placeholder="Your name" aria-label="Your name">
+    <span id="nameError" role="alert"></span>
+    <button type="submit">Place Order</button>
+  </form>
+  <div id="receipt" aria-live="polite"></div>
+</section>
+</main>
+<button id="topBtn" hidden>Back to top</button>
+</body>
+</html>

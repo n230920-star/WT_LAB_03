@@ -1,0 +1,37 @@
+:root { --ink: #1f2a24; --leaf: #1e6b45; --chili: #b3361f; --turmeric: #f2b91d; --paper: #f6f8f3; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 12px 20px; background: var(--leaf); }
+nav a { color: #fff; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+header { padding: 40px 20px; background: var(--turmeric); text-align: center; }
+h1 { margin: 0; font: 700 2.8rem Georgia, serif; }
+h2, h3 { font-family: Georgia, serif; color: var(--leaf); }
+main { max-width: 900px; margin: auto; padding: 0 16px; }
+section { padding: 20px 0 32px; border-bottom: 2px dashed #b9c7b4; }
+pre { overflow-x: auto; padding: 12px; border-radius: 6px; }
+.code { background: #e6ede2; }
+.out { background: var(--ink); color: #d9f5df; min-height: 48px; max-height: 220px; white-space: pre-wrap; }
+button, .cta, input, select { font: inherit; padding: 8px 14px; margin: 4px 2px; border-radius: 6px; }
+button, .cta { display: inline-block; border: 0; background: var(--leaf); color: #fff; cursor: pointer; text-decoration: none; }
+button:hover { filter: brightness(1.15); }
+button.pressed { transform: scale(.95); background: var(--chili); }
+button.danger { background: var(--chili); }
+input, select { border: 1px solid #8a9a88; background: #fff; max-width: 100%; }
+input.focused { outline: 3px solid var(--turmeric); }
+input.invalid { border-color: var(--chili); }
+#nameError { color: var(--chili); }
+#pad { padding: 28px; margin: 8px 0; text-align: center; border: 2px dashed var(--leaf); user-select: none; }
+#foodList { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.card { padding: 14px; background: #fff; border: 2px solid #d5dfd1; border-radius: 10px; }
+.card.hover { border-color: var(--turmeric); background: #fffaeb; }
+.card h3 { margin: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; text-align: left; border-bottom: 1px solid #ccd6c8; }
+td input { width: 70px; }
+#bill, #receipt:not(:empty) { margin-top: 12px; padding: 12px; background: #fff; border-left: 5px solid var(--turmeric); }
+#topBtn { position: fixed; right: 16px; bottom: 16px; }
+[hidden] { display: none !important; }
+@media (max-width: 500px) { h1 { font-size: 2rem; } nav { font-size: .85rem; } html { scroll-padding-top: 130px; } }
